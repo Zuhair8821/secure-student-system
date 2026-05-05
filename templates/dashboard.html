@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container container-wide">
+        <div class="header-info">
+            <h2>Welcome Student, {{ session['username'] }}!</h2>
+            <a href="/logout"><button class="logout-btn">Logout</button></a>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}<div class="flash error">{{ msg }}</div>{% endfor %}
+          {% endif %}
+        {% endwith %}
+        
+        <h3>Your Decrypted Grades</h3>
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Grade</th>
+            </tr>
+            {% for grade in grades %}
+            <tr>
+                <td>{{ grade.subject }}</td>
+                <td><b>{{ grade.grade }}</b></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2">No grades recorded yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

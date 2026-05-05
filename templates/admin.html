@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container container-wide">
+        <div class="header-info">
+            <h2>Admin Dashboard</h2>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span>Logged in as: <b>{{ session['username'] }}</b></span>
+                <a href="/logout"><button class="logout-btn">Logout</button></a>
+            </div>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}<div class="flash success">{{ msg }}</div>{% endfor %}
+          {% endif %}
+        {% endwith %}
+        
+        <h3>Add Grade for a Student</h3>
+        <form method="POST" style="margin-bottom: 30px;">
+            <select name="student_id" required>
+                <option value="">-- Select Student --</option>
+                {% for student in students %}
+                <option value="{{ student.id }}">{{ student.username }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="subject" placeholder="Subject Name" required>
+            <input type="text" name="grade" placeholder="Grade (e.g., A, 95)" required>
+            <button type="submit">Encrypt & Save Grade</button>
+        </form>
+
+        <h3>All Student Grades</h3>
+        <table>
+            <tr><th>Student</th><th>Subject</th><th>Grade</th></tr>
+            {% for grade in grades %}
+            <tr>
+                <td>{{ grade.username }}</td>
+                <td>{{ grade.subject }}</td>
+                <td>{{ grade.grade }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No grades recorded in the system yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
